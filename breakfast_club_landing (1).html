@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breakfast Club — Morning Rave Vol.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --orange: #F4692A;
+    --orange-light: #FF8C57;
+    --orange-pale: #FFF0E8;
+    --brown: #2E1506;
+    --brown-mid: #7A3D1A;
+    --white: #FDFAF7;
+    --gray: #8A7060;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(253,250,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(244,105,42,0.12);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--orange);
+  }
+
+  .nav-date {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  .nav-cta {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--brown); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 40px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-left { animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.1s both; }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--orange);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 9vw, 110px);
+    line-height: 0.9;
+    letter-spacing: -1px;
+    margin-bottom: 28px;
+  }
+
+  .hero-title .line-outline {
+    -webkit-text-stroke: 1.5px var(--brown);
+    color: transparent;
+    display: block;
+  }
+
+  .hero-title .line-fill {
+    color: var(--orange);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--brown-mid);
+    max-width: 380px;
+    margin-bottom: 36px;
+  }
+
+  .hero-desc em {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    color: var(--orange);
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    padding: 16px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--brown); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,105,42,0.3); }
+
+  .btn-ghost {
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--orange); }
+  .btn-ghost::after { content: '↓'; font-size: 14px; }
+
+  /* Hero right — info card */
+  .hero-right {
+    animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.25s both;
+  }
+
+  .info-card {
+    background: var(--orange-pale);
+    border: 1px solid rgba(244,105,42,0.2);
+    border-radius: 4px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: 'BPC';
+    position: absolute;
+    top: -10px; right: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: var(--orange);
+    opacity: 0.06;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(244,105,42,0.15);
+  }
+  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-row:first-child { padding-top: 0; }
+
+  .info-key {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  .info-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--brown);
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  .info-val span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  /* ── SECTION: SCHEDULE ── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(244,105,42,0.2);
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .schedule-item {
+    background: var(--white);
+    border: 1px solid rgba(244,105,42,0.15);
+    padding: 36px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .schedule-item:hover {
+    border-color: var(--orange);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(244,105,42,0.12);
+  }
+
+  .schedule-item::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 16px; right: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--orange);
+    opacity: 0.08;
+    line-height: 1;
+  }
+
+  .schedule-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--orange);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .schedule-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--brown);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .schedule-desc {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  .schedule-price {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: auto;
+    padding-top: 20px;
+  }
+
+  .price-tag {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--orange);
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .price-sub {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  .schedule-btn {
+    display: block;
+    text-align: center;
+    background: var(--orange);
+    color: #fff;
+    text-decoration: none;
+    padding: 13px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.25s;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 16px;
+  }
+  .schedule-btn:hover { background: var(--brown); transform: translateY(-1px); }
+  .schedule-btn.tba {
+    background: transparent;
+    border: 1px solid rgba(46,21,6,0.15);
+    color: var(--gray);
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .schedule-item {
+    display: flex;
+    flex-direction: column;
+  }
+  .tickets-section {
+    background: var(--brown);
+    padding: 80px 40px;
+  }
+
+  .tickets-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .tickets-inner .section-label {
+    color: var(--orange-light);
+  }
+  .tickets-inner .section-label::after {
+    background: rgba(255,140,87,0.2);
+  }
+
+  .tickets-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 48px;
+    line-height: 1;
+  }
+
+  .tickets-heading em {
+    color: var(--orange-light);
+    font-style: normal;
+  }
+
+  .ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .ticket-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: all 0.3s;
+  }
+  .ticket-card:hover {
+    background: rgba(244,105,42,0.1);
+    border-color: var(--orange);
+    transform: translateY(-4px);
+  }
+
+  .ticket-icon {
+    font-size: 28px;
+  }
+
+  .ticket-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .ticket-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .ticket-price {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .price-early {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--orange-light);
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .price-note {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+  }
+
+  .ticket-btn {
+    display: block;
+    text-align: center;
+    background: var(--orange);
+    color: #fff;
+    text-decoration: none;
+    padding: 14px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.25s;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .ticket-btn:hover { background: var(--orange-light); transform: translateY(-1px); }
+  .ticket-btn.tba {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.4);
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 4px;
+    color: var(--orange);
+  }
+
+  .footer-info {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  .footer-host {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-date { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 20px 60px; gap: 40px; }
+    .section { padding: 60px 20px; }
+    .schedule-grid { grid-template-columns: 1fr; }
+    .ticket-grid { grid-template-columns: 1fr; }
+    .tickets-section { padding: 60px 20px; }
+    footer { flex-direction: column; gap: 20px; text-align: center; padding: 30px 20px; }
+    .footer-host { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Breakfast Club</div>
+  <div class="nav-date">May 30 · Meguro, Tokyo</div>
+  <a href="#schedule" class="nav-cta">Get Tickets</a>
+</nav>
+
+<!-- HERO -->
+<section style="background: var(--white);">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Vol. 1 · Morning Rave</div>
+      <h1 class="hero-title">
+        <span class="line-outline">MORNING</span>
+        <span class="line-fill">RAVE</span>
+      </h1>
+      <div class="hero-cta-group">
+        <a href="#schedule" class="btn-primary">Get Tickets</a>
+        <a href="#schedule" class="btn-ghost">See the schedule</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="info-card">
+        <div class="info-row">
+          <div class="info-key">Date</div>
+          <div class="info-val">May 30th, 2025<span>Thursday</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-key">Sessions start</div>
+          <div class="info-val">9:30 AM<span>Yoga & Run sessions</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-key">Rave starts</div>
+          <div class="info-val">11:00 AM<span>Morning Rave</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-key">Hosted by</div>
+          <div class="info-val">BPC Tokyo & Marina</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="section" id="schedule">
+  <div class="section-label">Schedule & Tickets</div>
+  <div class="schedule-grid">
+    <div class="schedule-item" data-num="01">
+      <div class="schedule-time">9:30</div>
+      <div class="schedule-name">Yoga Session</div>
+      <div class="schedule-desc">Start your morning with a mindful flow along the Meguro River. All levels welcome.</div>
+      <div class="schedule-price">
+        <span class="price-tag">TBA</span>
+        <span class="price-sub">Yoga + Morning Rave</span>
+      </div>
+      <button class="schedule-btn tba">Coming Soon</button>
+    </div>
+    <div class="schedule-item" data-num="02">
+      <div class="schedule-time">9:30</div>
+      <div class="schedule-name">Morning Run</div>
+      <div class="schedule-desc">A social run along the Meguro River. Good pace, good people.</div>
+      <div class="schedule-price">
+        <span class="price-tag">¥1,000~</span>
+        <span class="price-sub">Early Bird · Run + Morning Rave</span>
+      </div>
+      <a href="STRIPE_LINK_RUN" class="schedule-btn">Get Ticket</a>
+    </div>
+    <div class="schedule-item" data-num="03">
+      <div class="schedule-time">11:00 – 13:00</div>
+      <div class="schedule-name">Breakfast Club</div>
+      <div class="schedule-desc">Food, art, and music under one roof — at Riverside Club, Nakameguro's iconic all-day lounge with a DJ booth.</div>
+      <div class="schedule-price">
+        <span class="price-tag">¥1,000~</span>
+        <span class="price-sub">Early Bird · Rave Only</span>
+      </div>
+      <a href="STRIPE_LINK_RAVE" class="schedule-btn">Get Ticket</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BPC Tokyo</div>
+  <div class="footer-info">
+    Riverside Club · 3-18-3 Aobadai, Meguro, Tokyo<br>
+    May 30th · 9:30 AM
+  </div>
+  <div class="footer-host">Hosted by<br>BPC Tokyo & Marina</div>
+</footer>
+
+</body>
+</html>
