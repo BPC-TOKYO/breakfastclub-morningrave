@@ -3,638 +3,913 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Breakfast Club — Morning Rave Vol.1</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<title>BPC Tokyo — Exercise with the Beat</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F4F6F2;--bg2:#ECEEE9;--bg3:#E2E5DE;
+  --black:#2D4A3E;--muted:#707072;--bdr:#D4D7CF;--bdr2:#E8EAE4;--white:#FFFFFF;
+  --ora:#FF5000;--ora2:#D33918;
+  --mr-ora:#F4692A;--mr-pale:#FFF0E8;--mr-brown:#2E1506;--mr-bmid:#7A3D1A;--mr-gray:#8A7060;--mr-bg:#FDFAF7;
+}
+body{background:var(--bg);font-family:'DM Sans',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.75;color:var(--black)}
 
-  :root {
-    --orange: #F4692A;
-    --orange-light: #FF8C57;
-    --orange-pale: #FFF0E8;
-    --brown: #2E1506;
-    --brown-mid: #7A3D1A;
-    --white: #FDFAF7;
-    --gray: #8A7060;
-  }
+/* BANNER */
+.bnr{background:var(--black);color:rgba(255,255,255,.65);text-align:center;font-size:11px;font-weight:500;padding:7px 16px;letter-spacing:.09em;text-transform:uppercase}
+.bnr b{color:var(--ora)}
 
-  html { scroll-behavior: smooth; }
+/* NAV */
+.nav{background:var(--bg);border-bottom:1px solid var(--bdr2);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:58px;position:sticky;top:0;z-index:200}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.06em;color:var(--black);cursor:pointer;line-height:1}
+.logo em{color:var(--ora);font-style:normal}
+.nav-ul{display:flex;gap:1.25rem;list-style:none}
+.nav-ul a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;cursor:pointer;transition:color .15s}
+.nav-ul a:hover{color:var(--black)}
+.nav-ul a.on{color:var(--black);border-bottom:2px solid var(--ora);padding-bottom:1px}
+.nav-ul a.mr-tab{color:var(--mr-ora)}
+.nav-ul a.mr-tab.on{border-bottom-color:var(--mr-ora)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-sw{display:flex;align-items:center;border:1px solid var(--bdr);border-radius:30px;overflow:hidden}
+.lang-sw button{background:transparent;border:none;padding:5px 11px;cursor:pointer;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:.04em;transition:all .15s}
+.lang-sw button.active{background:var(--black);color:var(--white)}
+.nav-btn{background:var(--black);color:var(--white);font-size:13px;font-weight:500;padding:9px 18px;border-radius:30px;cursor:pointer;border:none;transition:background .15s}
+.nav-btn:hover{background:#3a5e50}
 
-  body {
-    background: var(--white);
-    color: var(--brown);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-  }
+/* PAGES */
+.pg{display:none}.pg.on{display:block}
 
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 20px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(253,250,247,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(244,105,42,0.12);
-  }
+/* HERO */
+.hero{background:var(--black);min-height:480px;display:grid;grid-template-columns:1fr auto;align-items:flex-end;gap:2rem;padding:4rem 2rem 3.5rem;position:relative;overflow:hidden}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(244,246,242,.07) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.hero-glow{position:absolute;right:8%;top:15%;width:320px;height:320px;background:radial-gradient(ellipse,rgba(255,80,0,.12) 0%,transparent 70%);pointer-events:none}
+.hero-l{position:relative;z-index:2}
+.hero-eye{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:rgba(244,246,242,.42);margin-bottom:1.25rem}
+.pulse{width:7px;height:7px;background:var(--ora);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,7.5vw,84px);line-height:.90;text-transform:uppercase;color:var(--white);letter-spacing:.02em;margin-bottom:1.5rem}
+.hero-h1 .o{color:var(--ora)}
+.hero-desc{font-size:14px;color:rgba(255,255,255,.5);max-width:440px;margin-bottom:2rem;line-height:1.85}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-w{display:inline-flex;align-items:center;gap:6px;background:var(--white);color:var(--black);font-size:14px;font-weight:500;padding:12px 22px;border-radius:30px;cursor:pointer;border:none;transition:background .15s}
+.btn-w:hover{background:var(--bg2)}
+.btn-g{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--white);font-size:14px;font-weight:500;padding:12px 22px;border-radius:30px;cursor:pointer;border:1.5px solid rgba(255,255,255,.28);transition:border-color .15s}
+.btn-g:hover{border-color:rgba(255,255,255,.65)}
+.hero-r{position:relative;z-index:2;display:flex;flex-direction:column;gap:20px;align-items:flex-end}
+.h-stat{text-align:right}
+.h-stn{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--ora);line-height:1}
+.h-stn-row{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--ora);line-height:1.15}
+.h-stl{font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:3px}
 
-  .nav-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 18px;
-    letter-spacing: 3px;
-    color: var(--orange);
-  }
+/* ABOUT */
+.about{padding:3rem 2rem;border-bottom:1px solid var(--bdr2);display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.lbl{font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--ora);margin-bottom:.9rem}
+.about-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.9rem,3.2vw,2.7rem);line-height:.92;letter-spacing:.02em;margin-bottom:1.2rem}
+.about-p{font-size:13px;color:var(--muted);line-height:1.85;margin-bottom:.7rem}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bdr2);margin-top:1.75rem}
+.val{background:var(--bg);padding:1.1rem 1.4rem;border-top:2px solid transparent}
+.val.v1{border-top-color:var(--ora)}.val.v2{border-top-color:var(--black)}.val.v3{border-top-color:var(--bdr)}.val.v4{border-top-color:var(--ora2)}
+.val-t{font-family:'Bebas Neue',sans-serif;font-size:1rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.25rem}
+.val-d{font-size:12px;color:var(--muted);line-height:1.6}
+.next-card{margin-top:1.75rem;padding:1.5rem;background:var(--black);border-radius:4px;cursor:pointer;transition:background .15s}
+.next-card:hover{background:#243d32}
+.next-lbl{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ora);margin-bottom:.4rem}
+.next-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--white);line-height:1;margin-bottom:.2rem}
+.next-sub{font-size:12px;color:rgba(255,255,255,.4)}
+.next-cta{margin-top:.6rem;font-size:12px;font-weight:500;color:var(--ora)}
 
-  .nav-date {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--gray);
-    text-transform: uppercase;
-  }
+/* REVIEWS */
+.reviews-section{padding:3rem 2rem;border-bottom:1px solid var(--bdr2)}
+.reviews-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem}
+.reviews-score{display:flex;align-items:center;gap:1rem}
+.reviews-big{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--black);line-height:1}
+.reviews-stars{display:flex;gap:3px;margin-bottom:2px}
+.star{color:var(--ora);font-size:16px}
+.reviews-count{font-size:12px;color:var(--muted);font-weight:500}
+.reviews-source{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.reviews-source::before{content:'';display:inline-block;width:14px;height:14px;background:var(--ora);border-radius:50%;flex-shrink:0}
+.reviews-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:var(--bdr2)}
+.review-card{background:var(--bg);padding:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+.review-top{display:flex;align-items:center;gap:10px}
+.review-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0;text-transform:uppercase}
+.review-name{font-size:13px;font-weight:500;color:var(--black)}
+.review-date{font-size:11px;color:var(--muted)}
+.review-stars-sm{display:flex;gap:2px;margin-left:auto}
+.review-star{color:var(--ora);font-size:12px}
+.review-text{font-size:13px;color:var(--black);line-height:1.75;font-style:italic}
+.review-text::before{content:'\201C';color:var(--ora);font-size:1.4em;line-height:0;vertical-align:-.2em;margin-right:2px}
+.review-text::after{content:'\201D';color:var(--ora);font-size:1.4em;line-height:0;vertical-align:-.2em;margin-left:2px}
+.review-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:.25rem}
+.review-tag{font-size:10px;font-weight:500;background:var(--bg2);color:var(--muted);padding:2px 8px;border-radius:30px}
+.review-compact{background:var(--bg);padding:1.1rem 1.5rem;display:flex;align-items:center;gap:12px}
+.rv-compact-body{flex:1}
+.rv-compact-name{font-size:12px;font-weight:500;color:var(--black);margin-bottom:2px}
+.rv-compact-date{font-size:11px;color:var(--muted)}
+.rv-compact-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
 
-  .nav-cta {
-    background: var(--orange);
-    color: #fff;
-    border: none;
-    padding: 10px 22px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    cursor: pointer;
-    border-radius: 2px;
-    transition: background 0.2s, transform 0.2s;
-    text-decoration: none;
-  }
-  .nav-cta:hover { background: var(--brown); transform: translateY(-1px); }
+/* SESSIONS */
+.sec-hdr{padding:2.75rem 2rem 1.75rem;border-bottom:1px solid var(--bdr2);display:flex;align-items:baseline;justify-content:space-between}
+.sec-t{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.sec-s{font-size:13px;color:var(--muted);font-weight:500}
+.cls-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--bdr2)}
+.cls-card{background:var(--bg);padding:1.75rem;position:relative;overflow:hidden}
+.cls-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.cc-r::after{background:var(--ora)}.cc-h::after{background:var(--black)}.cc-d::after{background:var(--ora2)}
+.cc-ghost{font-family:'Bebas Neue',sans-serif;font-size:4.5rem;color:var(--bdr2);position:absolute;top:.5rem;right:.75rem;line-height:1;pointer-events:none}
+.cc-tag{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem;position:relative}
+.cc-name{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;text-transform:uppercase;line-height:1.05;margin-bottom:1rem;position:relative}
+.cc-row{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:3px}
+.cc-note{margin-top:.4rem;font-size:11px;color:var(--muted);line-height:1.6}
+.cc-price{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--black);margin-top:1rem;line-height:1}
+.cc-ps{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted)}
+.dj-card{grid-column:1/-1;background:var(--black);color:var(--white);padding:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;position:relative;overflow:hidden}
+.dj-card::before{content:'DJ RUN';position:absolute;right:-1rem;top:-1.5rem;font-family:'Bebas Neue',sans-serif;font-size:8rem;color:rgba(255,255,255,.04);line-height:1;pointer-events:none}
+.dj-lbl{font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--ora);margin-bottom:.5rem}
+.dj-h{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;text-transform:uppercase;line-height:.95;margin-bottom:.75rem}
+.dj-h .o{color:var(--ora)}
+.dj-desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.75}
+.dj-price{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--ora);line-height:1;margin-top:1rem}
+.dj-price sub{font-family:'DM Sans',sans-serif;font-size:11px;color:rgba(255,255,255,.35);vertical-align:baseline}
+.dj-rows{display:flex;flex-direction:column;gap:9px}
+.dj-r{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.7);font-weight:500}
+.dj-k{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.35);width:65px;flex-shrink:0}
+.coffee-strip{background:var(--bg2);border-top:1px solid var(--bdr2);border-bottom:1px solid var(--bdr2);padding:1.75rem 2rem;display:flex;align-items:center;gap:1.5rem}
+.coffee-t{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.2rem}
+.coffee-d{font-size:13px;color:var(--muted)}
 
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    padding: 120px 40px 80px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
+/* ══════════════════════════════════
+   CALENDAR
+══════════════════════════════════ */
+.cal-wrap{padding:2rem}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.cal-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.04em}
+.cal-nav-btn{background:transparent;border:1px solid var(--bdr);border-radius:30px;padding:6px 16px;cursor:pointer;font-size:13px;font-weight:500;color:var(--black);transition:all .15s}
+.cal-nav-btn:hover{border-color:var(--black);background:var(--bg2)}
+.cal-legend{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--muted)}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--bdr2)}
+.cal-dow{background:var(--black);color:var(--white);text-align:center;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:10px 4px}
+.cal-cell{background:var(--bg);min-height:80px;padding:6px;position:relative;cursor:default}
+.cal-cell.empty{background:var(--bg2);opacity:.5}
+.cal-cell.has-session{cursor:pointer}
+.cal-cell.has-session:hover{background:var(--bg3)}
+.cal-cell.today{background:var(--white);box-shadow:inset 0 0 0 2px var(--ora)}
+.cal-date{font-size:11px;font-weight:500;color:var(--muted);margin-bottom:4px}
+.cal-cell.today .cal-date{color:var(--ora);font-weight:700}
+.cal-sessions{display:flex;flex-direction:column;gap:2px}
+.cal-pill{font-size:9px;font-weight:500;padding:2px 5px;border-radius:2px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:opacity .15s}
+.cal-pill:hover{opacity:.8}
 
-  .hero-left { animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.1s both; }
+/* SESSION DETAIL MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal-overlay.hidden{display:none}
+.modal-sheet{background:var(--white);width:100%;max-width:640px;border-radius:16px 16px 0 0;padding:2rem;max-height:90vh;overflow-y:auto;animation:slideUp .25s cubic-bezier(.16,1,.3,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:36px;height:4px;background:var(--bdr);border-radius:2px;margin:0 auto 1.5rem}
+.modal-session-tag{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ora);margin-bottom:.4rem}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.03em;line-height:1;margin-bottom:1.25rem}
+.modal-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bdr2);margin-bottom:1.5rem}
+.modal-info-cell{background:var(--bg);padding:.9rem 1rem}
+.modal-info-label{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.modal-info-val{font-size:14px;font-weight:500;color:var(--black)}
+.modal-price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:1.5rem;padding:1rem;background:var(--bg);border:1px solid var(--bdr2);border-radius:4px}
+.modal-price-big{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--black);line-height:1}
+.modal-price-sub{font-size:12px;color:var(--muted)}
+.modal-pass-note{font-size:12px;color:var(--ora);font-weight:500}
+.modal-desc{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:1.5rem}
+.modal-times{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+.modal-time-btn{border:1px solid var(--bdr);background:transparent;padding:8px 16px;border-radius:30px;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;color:var(--black)}
+.modal-time-btn.selected,.modal-time-btn:hover{background:var(--black);color:var(--white);border-color:var(--black)}
+.modal-book-btn{display:block;width:100%;padding:16px;background:var(--black);color:var(--white);border:none;border-radius:30px;font-size:15px;font-weight:500;cursor:pointer;transition:background .15s;text-align:center;letter-spacing:.02em}
+.modal-book-btn:hover{background:#3a5e50}
+.modal-book-btn.mr-style{background:var(--mr-ora)}
+.modal-book-btn.mr-style:hover{background:var(--mr-brown)}
+.modal-close{position:absolute;top:1.25rem;right:1.25rem;background:var(--bg2);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.modal-close:hover{background:var(--bg3)}
+.modal-sheet{position:relative}
 
-  .hero-eyebrow {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 4px;
-    color: var(--orange);
-    text-transform: uppercase;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .hero-eyebrow::before {
-    content: '';
-    display: block;
-    width: 30px;
-    height: 1px;
-    background: var(--orange);
-  }
+/* PLANS */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--bdr2)}
+.plan{background:var(--bg);padding:2rem}
+.plan.dk{background:var(--black);color:var(--white)}
+.plan-type{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.dk .plan-type{color:rgba(255,255,255,.4)}
+.plan-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;text-transform:uppercase;letter-spacing:.03em;line-height:1;margin-bottom:1.3rem}
+.plan-price{padding:1rem 0;border-top:1px solid var(--bdr2);border-bottom:1px solid var(--bdr2);margin-bottom:1.3rem;display:flex;align-items:baseline;gap:4px}
+.dk .plan-price{border-color:rgba(255,255,255,.1)}
+.price-n{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;line-height:1}
+.dk .price-n{color:var(--ora)}
+.price-u{font-size:12px;color:var(--muted)}
+.dk .price-u{color:rgba(255,255,255,.4)}
+.feats{list-style:none;margin-bottom:1.4rem}
+.feats li{font-size:12px;font-weight:500;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--bdr2);display:flex;justify-content:space-between}
+.dk .feats li{color:rgba(255,255,255,.45);border-bottom-color:rgba(255,255,255,.07)}
+.feats li span{color:var(--black);font-weight:500}
+.dk .feats li span{color:var(--white)}
+.feats li:last-child{border-bottom:none}
+.plan-cta{display:block;width:100%;padding:12px;border-radius:30px;font-size:13px;font-weight:500;text-align:center;cursor:pointer;border:1.5px solid var(--bdr);background:transparent;color:var(--black);transition:border-color .15s,background .15s}
+.plan-cta:hover{border-color:var(--black);background:var(--bg2)}
+.dk-cta{background:var(--white);color:var(--black);border-color:var(--white)}
+.dk-cta:hover{background:var(--bg2)}
+.notices{background:var(--bg2);border-top:1px solid var(--bdr2);padding:2rem}
+.ntt{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.notices ul{list-style:none}
+.notices li{font-size:12px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--bdr2);display:flex;gap:8px}
+.notices li:last-child{border-bottom:none}
+.notices li::before{content:'—';color:var(--bdr);flex-shrink:0}
 
-  .hero-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(72px, 9vw, 110px);
-    line-height: 0.9;
-    letter-spacing: -1px;
-    margin-bottom: 28px;
-  }
+/* MORNING RAVE */
+.mr-pg{background:var(--mr-bg)}
+.mr-hero{background:var(--mr-bg);padding:3rem 2.5rem 2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;border-bottom:1px solid rgba(244,105,42,.12)}
+.mr-eyebrow{font-size:10px;font-weight:500;letter-spacing:4px;color:var(--mr-ora);text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:10px}
+.mr-eyebrow::before{content:'';display:block;width:26px;height:1px;background:var(--mr-ora)}
+.mr-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(54px,6.5vw,80px);line-height:.90;letter-spacing:-.01em;margin-bottom:1.5rem;color:var(--mr-brown)}
+.mr-title .outline{-webkit-text-stroke:1.5px var(--mr-brown);color:transparent;display:block}
+.mr-title .fill{color:var(--mr-ora);display:block}
+.mr-cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mr-btn-p{background:var(--mr-ora);color:#fff;border:none;padding:13px 26px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .25s;text-decoration:none;display:inline-block}
+.mr-btn-p:hover{background:var(--mr-brown);transform:translateY(-2px)}
+.mr-btn-gh{color:var(--mr-brown);font-size:12px;font-weight:500;display:flex;align-items:center;gap:5px;cursor:pointer;transition:color .2s;background:none;border:none}
+.mr-btn-gh:hover{color:var(--mr-ora)}
+.mr-btn-gh::after{content:'↓';font-size:13px}
+.mr-info-card{background:var(--mr-pale);border:1px solid rgba(244,105,42,.2);border-radius:4px;padding:2rem;position:relative;overflow:hidden}
+.mr-info-card::before{content:'BPC';position:absolute;top:-8px;right:14px;font-family:'Bebas Neue',sans-serif;font-size:90px;color:var(--mr-ora);opacity:.06;line-height:1;pointer-events:none}
+.mr-info-row{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(244,105,42,.15)}
+.mr-info-row:last-child{border-bottom:none;padding-bottom:0}
+.mr-info-row:first-child{padding-top:0}
+.mr-ikey{font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--mr-gray)}
+.mr-ival{font-family:'DM Serif Display',serif;font-size:15px;color:var(--mr-brown);text-align:right;line-height:1.4}
+.mr-ival span{display:block;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--mr-gray);margin-top:2px}
+.mr-sched{padding:2.5rem;background:var(--mr-bg)}
+.mr-slab{font-size:10px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--mr-ora);margin-bottom:2.5rem;display:flex;align-items:center;gap:12px}
+.mr-slab::after{content:'';flex:1;height:1px;background:rgba(244,105,42,.2)}
+.mr-sched-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.sched-item{background:var(--mr-bg);border:1px solid rgba(244,105,42,.15);padding:1.75rem;transition:all .3s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.sched-item:hover{border-color:var(--mr-ora);transform:translateY(-3px);box-shadow:0 10px 36px rgba(244,105,42,.1)}
+.sched-item::before{content:attr(data-num);position:absolute;top:12px;right:16px;font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--mr-ora);opacity:.07;line-height:1}
+.sched-time{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--mr-ora);letter-spacing:1px;margin-bottom:6px}
+.sched-name{font-family:'DM Serif Display',serif;font-size:17px;color:var(--mr-brown);margin-bottom:7px;line-height:1.2}
+.sched-desc{font-size:12px;color:var(--mr-gray);line-height:1.7}
+.sched-price-wrap{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:16px}
+.phase-badge{display:inline-block;background:var(--mr-ora);color:#fff;font-size:9px;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:3px 8px;border-radius:2px;margin-bottom:4px;width:fit-content}
+.phase-badge.sold-out{background:var(--mr-gray)}
+.price-tag{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--mr-ora);letter-spacing:1px;line-height:1}
+.price-sub{font-size:10px;letter-spacing:1.5px;color:var(--mr-gray);text-transform:uppercase}
+.stock-bar-wrap{margin-top:8px}
+.stock-lbl{font-size:11px;color:var(--mr-gray);margin-bottom:4px}
+.stock-bg{background:rgba(244,105,42,.12);border-radius:2px;height:4px;overflow:hidden}
+.stock-fill{height:100%;background:var(--mr-ora);border-radius:2px;transition:width .5s ease}
+.sched-btn{display:block;text-align:center;background:var(--mr-ora);color:#fff;padding:12px;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;border-radius:2px;transition:all .25s;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:14px}
+.sched-btn:hover{background:var(--mr-brown)}
+.sched-btn.sold-out-btn{background:var(--mr-gray);cursor:not-allowed;pointer-events:none}
+.terms-link{font-size:10px;color:var(--mr-gray);text-align:center;margin-top:10px;display:block;letter-spacing:1px;text-decoration:none}
+.terms-link:hover{color:var(--mr-ora)}
+.mr-terms{background:var(--mr-pale);padding:2.5rem}
+.mr-terms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.term-ttl{font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--mr-ora);margin-bottom:.75rem}
+.term-en{font-size:11px;line-height:1.85;color:var(--mr-bmid)}
+.mr-footer{background:var(--mr-brown);padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.mr-fl{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;color:var(--mr-ora)}
+.mr-fi{font-size:11px;color:rgba(255,255,255,.3);text-align:center;line-height:1.8}
+.mr-fh{font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.3);text-transform:uppercase;text-align:right}
 
-  .hero-title .line-outline {
-    -webkit-text-stroke: 1.5px var(--brown);
-    color: transparent;
-    display: block;
-  }
-
-  .hero-title .line-fill {
-    color: var(--orange);
-    display: block;
-  }
-
-  .hero-desc {
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--brown-mid);
-    max-width: 380px;
-    margin-bottom: 36px;
-  }
-
-  .hero-desc em {
-    font-family: 'DM Serif Display', serif;
-    font-style: italic;
-    color: var(--orange);
-  }
-
-  .hero-cta-group {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    background: var(--orange);
-    color: #fff;
-    border: none;
-    padding: 16px 32px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    cursor: pointer;
-    border-radius: 2px;
-    transition: all 0.25s;
-    text-decoration: none;
-    display: inline-block;
-  }
-  .btn-primary:hover { background: var(--brown); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,105,42,0.3); }
-
-  .btn-ghost {
-    color: var(--brown);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 1px;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: color 0.2s;
-  }
-  .btn-ghost:hover { color: var(--orange); }
-  .btn-ghost::after { content: '↓'; font-size: 14px; }
-
-  /* Hero right — info card */
-  .hero-right {
-    animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.25s both;
-  }
-
-  .info-card {
-    background: var(--orange-pale);
-    border: 1px solid rgba(244,105,42,0.2);
-    border-radius: 4px;
-    padding: 40px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .info-card::before {
-    content: 'BPC';
-    position: absolute;
-    top: -10px; right: 20px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 120px;
-    color: var(--orange);
-    opacity: 0.06;
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  .info-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 18px 0;
-    border-bottom: 1px solid rgba(244,105,42,0.15);
-  }
-  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
-  .info-row:first-child { padding-top: 0; }
-
-  .info-key {
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gray);
-  }
-
-  .info-val {
-    font-family: 'DM Serif Display', serif;
-    font-size: 17px;
-    color: var(--brown);
-    text-align: right;
-    line-height: 1.4;
-  }
-
-  .info-val span {
-    display: block;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 300;
-    color: var(--gray);
-    margin-top: 2px;
-  }
-
-  /* ── SECTION: SCHEDULE ── */
-  .section {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 80px 40px;
-  }
-
-  .section-label {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--orange);
-    margin-bottom: 48px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: rgba(244,105,42,0.2);
-  }
-
-  .schedule-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-  }
-
-  .schedule-item {
-    background: var(--white);
-    border: 1px solid rgba(244,105,42,0.15);
-    padding: 36px 28px;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-  .schedule-item:hover {
-    border-color: var(--orange);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(244,105,42,0.12);
-  }
-
-  .schedule-item::before {
-    content: attr(data-num);
-    position: absolute;
-    top: 16px; right: 20px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 48px;
-    color: var(--orange);
-    opacity: 0.08;
-    line-height: 1;
-  }
-
-  .schedule-time {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 36px;
-    color: var(--orange);
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-  }
-
-  .schedule-name {
-    font-family: 'DM Serif Display', serif;
-    font-size: 20px;
-    color: var(--brown);
-    margin-bottom: 10px;
-    line-height: 1.2;
-  }
-
-  .schedule-desc {
-    font-size: 12px;
-    color: var(--gray);
-    line-height: 1.7;
-  }
-
-  .schedule-price {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    margin-top: auto;
-    padding-top: 20px;
-  }
-
-  .price-tag {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 28px;
-    color: var(--orange);
-    letter-spacing: 1px;
-    line-height: 1;
-  }
-
-  .price-sub {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    color: var(--gray);
-    text-transform: uppercase;
-  }
-
-  .schedule-btn {
-    display: block;
-    text-align: center;
-    background: var(--orange);
-    color: #fff;
-    text-decoration: none;
-    padding: 13px;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    border-radius: 2px;
-    transition: all 0.25s;
-    border: none;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    margin-top: 16px;
-  }
-  .schedule-btn:hover { background: var(--brown); transform: translateY(-1px); }
-  .schedule-btn.tba {
-    background: transparent;
-    border: 1px solid rgba(46,21,6,0.15);
-    color: var(--gray);
-    cursor: default;
-    pointer-events: none;
-  }
-
-  .schedule-item {
-    display: flex;
-    flex-direction: column;
-  }
-  .tickets-section {
-    background: var(--brown);
-    padding: 80px 40px;
-  }
-
-  .tickets-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .tickets-inner .section-label {
-    color: var(--orange-light);
-  }
-  .tickets-inner .section-label::after {
-    background: rgba(255,140,87,0.2);
-  }
-
-  .tickets-heading {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(40px, 5vw, 64px);
-    color: var(--white);
-    letter-spacing: 1px;
-    margin-bottom: 48px;
-    line-height: 1;
-  }
-
-  .tickets-heading em {
-    color: var(--orange-light);
-    font-style: normal;
-  }
-
-  .ticket-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-
-  .ticket-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 4px;
-    padding: 32px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    transition: all 0.3s;
-  }
-  .ticket-card:hover {
-    background: rgba(244,105,42,0.1);
-    border-color: var(--orange);
-    transform: translateY(-4px);
-  }
-
-  .ticket-icon {
-    font-size: 28px;
-  }
-
-  .ticket-name {
-    font-family: 'DM Serif Display', serif;
-    font-size: 20px;
-    color: var(--white);
-    line-height: 1.2;
-  }
-
-  .ticket-desc {
-    font-size: 12px;
-    color: rgba(255,255,255,0.45);
-    line-height: 1.7;
-    flex: 1;
-  }
-
-  .ticket-price {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .price-early {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 32px;
-    color: var(--orange-light);
-    letter-spacing: 1px;
-    line-height: 1;
-  }
-
-  .price-note {
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: rgba(255,255,255,0.3);
-    text-transform: uppercase;
-  }
-
-  .ticket-btn {
-    display: block;
-    text-align: center;
-    background: var(--orange);
-    color: #fff;
-    text-decoration: none;
-    padding: 14px;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    border-radius: 2px;
-    transition: all 0.25s;
-    border: none;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-  }
-  .ticket-btn:hover { background: var(--orange-light); transform: translateY(-1px); }
-  .ticket-btn.tba {
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.2);
-    color: rgba(255,255,255,0.4);
-    cursor: default;
-    pointer-events: none;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--brown);
-    border-top: 1px solid rgba(255,255,255,0.06);
-    padding: 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 100%;
-  }
-
-  .footer-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 20px;
-    letter-spacing: 4px;
-    color: var(--orange);
-  }
-
-  .footer-info {
-    font-size: 11px;
-    color: rgba(255,255,255,0.3);
-    text-align: center;
-    line-height: 1.8;
-  }
-
-  .footer-host {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: rgba(255,255,255,0.3);
-    text-transform: uppercase;
-    text-align: right;
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
-    nav { padding: 16px 20px; }
-    .nav-date { display: none; }
-    .hero { grid-template-columns: 1fr; padding: 100px 20px 60px; gap: 40px; }
-    .section { padding: 60px 20px; }
-    .schedule-grid { grid-template-columns: 1fr; }
-    .ticket-grid { grid-template-columns: 1fr; }
-    .tickets-section { padding: 60px 20px; }
-    footer { flex-direction: column; gap: 20px; text-align: center; padding: 30px 20px; }
-    .footer-host { text-align: center; }
-  }
+footer{background:var(--black);color:rgba(255,255,255,.4);text-align:center;padding:2rem;font-size:11px;font-weight:500;letter-spacing:.04em}
+footer b{color:var(--ora)}
+footer a{color:rgba(255,255,255,.5);text-decoration:none;margin:0 .5rem}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">Breakfast Club</div>
-  <div class="nav-date">May 30 · Meguro, Tokyo</div>
-  <a href="#schedule" class="nav-cta">Get Tickets</a>
+<div class="bnr"><b>Morning Rave Vol.1</b>&nbsp;·&nbsp;5月30日 Meguro, Tokyo · Early Bird from ¥1,000</div>
+
+<nav class="nav">
+  <div class="logo" onclick="go('home')">BPC<em>.</em>TOKYO</div>
+  <ul class="nav-ul">
+    <li><a class="on" onclick="go('home',this)">Home</a></li>
+    <li><a onclick="go('sessions',this)">Sessions</a></li>
+    <li><a onclick="go('calendar',this)">Calendar</a></li>
+    <li><a onclick="go('plans',this)">Plans</a></li>
+    <li><a class="mr-tab" onclick="go('morning-rave',this)">★ Morning Rave</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-sw">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-jp" onclick="setLang('ja')">JP</button>
+    </div>
+    <button class="nav-btn" onclick="go('morning-rave',null)">Get Tickets</button>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section style="background: var(--white);">
+<!-- HOME -->
+<div class="pg on" id="pg-home">
   <div class="hero">
-    <div class="hero-left">
-      <div class="hero-eyebrow">Vol. 1 · Morning Rave</div>
-      <h1 class="hero-title">
-        <span class="line-outline">MORNING</span>
-        <span class="line-fill">RAVE</span>
-      </h1>
-      <div class="hero-cta-group">
-        <a href="#schedule" class="btn-primary">Get Tickets</a>
-        <a href="#schedule" class="btn-ghost">See the schedule</a>
+    <div class="hero-dots"></div><div class="hero-glow"></div>
+    <div class="hero-l">
+      <div class="hero-eye"><span class="pulse"></span>Breakfast Pump Club Tokyo · Est. 2025</div>
+      <h1 class="hero-h1">EXERCISE<br>WITH<br><span class="o">THE BEAT</span></h1>
+      <p class="hero-desc">An entertainment organization delivering the fusion of Fitness × Music.</p>
+      <div class="hero-btns">
+        <button class="btn-w" onclick="go('morning-rave',null)">★ Morning Rave Vol.1 →</button>
+        <button class="btn-g" onclick="go('plans',null)">Become a Member</button>
       </div>
     </div>
-
-    <div class="hero-right">
-      <div class="info-card">
-        <div class="info-row">
-          <div class="info-key">Date</div>
-          <div class="info-val">May 30th, 2025<span>Thursday</span></div>
-        </div>
-        <div class="info-row">
-          <div class="info-key">Sessions start</div>
-          <div class="info-val">9:30 AM<span>Yoga & Run sessions</span></div>
-        </div>
-        <div class="info-row">
-          <div class="info-key">Rave starts</div>
-          <div class="info-val">11:00 AM<span>Morning Rave</span></div>
-        </div>
-        <div class="info-row">
-          <div class="info-key">Hosted by</div>
-          <div class="info-val">BPC Tokyo & Marina</div>
-        </div>
+    <div class="hero-r">
+      <div class="h-stat">
+        <div class="h-stn">5.0</div>
+        <div class="h-stl">Meetup rating</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stn-row">270+</div>
+        <div class="h-stl">Sessions joined</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stn-row">4 cities<br>in Tokyo</div>
+        <div class="h-stl">Where we run</div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- SCHEDULE -->
-<section class="section" id="schedule">
-  <div class="section-label">Schedule & Tickets</div>
-  <div class="schedule-grid">
-    <div class="schedule-item" data-num="01">
-      <div class="schedule-time">9:30</div>
-      <div class="schedule-name">Yoga Session</div>
-      <div class="schedule-desc">Start your morning with a mindful flow along the Meguro River. All levels welcome.</div>
-      <div class="schedule-price">
-        <span class="price-tag">TBA</span>
-        <span class="price-sub">Yoga + Morning Rave</span>
+  <div class="about">
+    <div>
+      <div class="lbl">About BPC Tokyo</div>
+      <h2 class="about-h">Where Music<br>Meets Motion</h2>
+      <p class="about-p">フィットネスは、つらいものじゃなくて、楽しみにできるものであるべき。音楽と動きを通じて、できるだけ多くの人に"楽しい時間"を届けたいと思っています。</p>
+      <p class="about-p">We believe fitness should be something you look forward to, not push through. Through music and movement, we create experiences that bring joy to as many people as possible.</p>
+      <div class="vals">
+        <div class="val v1"><div class="val-t">Fitness Events</div><div class="val-d">Outdoor sessions with live sound, Thu–Sun across Tokyo.</div></div>
+        <div class="val v2"><div class="val-t">Immersive Audio</div><div class="val-d">Everyone hears the same music via synchronized wireless headphones.</div></div>
+        <div class="val v3"><div class="val-t">Corporate Wellness</div><div class="val-d">Custom fitness programs for teams.</div></div>
+        <div class="val v4"><div class="val-t">Community</div><div class="val-d">Bilingual crew of locals and travelers, united by movement.</div></div>
       </div>
-      <button class="schedule-btn tba">Coming Soon</button>
     </div>
-    <div class="schedule-item" data-num="02">
-      <div class="schedule-time">9:30</div>
-      <div class="schedule-name">Morning Run</div>
-      <div class="schedule-desc">A social run along the Meguro River. Good pace, good people.</div>
-      <div class="schedule-price">
-        <span class="price-tag">¥1,000~</span>
-        <span class="price-sub">Early Bird · Run + Morning Rave</span>
+    <div>
+      <div class="lbl">3 Values We Deliver</div>
+      <h2 class="about-h" style="font-size:1.7rem;margin-bottom:1rem">Health &<br>Happiness<br>for Everyone</h2>
+      <p class="about-p">① 音楽に合わせて体を動かすことで、自然と続けられる健康習慣を作る。</p>
+      <p class="about-p">② 東京を訪れる旅行者に、観光とは違う"動くパーティー"体験を。</p>
+      <p class="about-p">③ お酒がなくても楽しめる、異文化・異業種が混ざりあう交流の場。</p>
+      <div class="next-card" onclick="go('morning-rave',null)">
+        <div class="next-lbl">Next Event</div>
+        <div class="next-title">Morning Rave Vol.1</div>
+        <div class="next-sub">May 30 · Meguro River · Riverside Club</div>
+        <div class="next-cta">Get Tickets from ¥1,000 →</div>
       </div>
-      <a href="STRIPE_LINK_RUN" class="schedule-btn">Get Ticket</a>
-    </div>
-    <div class="schedule-item" data-num="03">
-      <div class="schedule-time">11:00 – 13:00</div>
-      <div class="schedule-name">Breakfast Club</div>
-      <div class="schedule-desc">Food, art, and music under one roof — at Riverside Club, Nakameguro's iconic all-day lounge with a DJ booth.</div>
-      <div class="schedule-price">
-        <span class="price-tag">¥1,000~</span>
-        <span class="price-sub">Early Bird · Rave Only</span>
-      </div>
-      <a href="STRIPE_LINK_RAVE" class="schedule-btn">Get Ticket</a>
     </div>
   </div>
-</section>
 
-<!-- FOOTER -->
+  <!-- REVIEWS -->
+  <div class="reviews-section">
+    <div class="reviews-header">
+      <div class="reviews-score">
+        <div class="reviews-big">5.0</div>
+        <div>
+          <div class="reviews-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <div class="reviews-count">24 reviews on Meetup</div>
+        </div>
+      </div>
+      <div class="reviews-source"><span>Source: Meetup · HIIT Session</span></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-top">
+          <div class="review-avatar" style="background:#FFE8DE;color:#D33918">DP</div>
+          <div><div class="review-name">Dani Perez</div><div class="review-date">1 month ago · HIIT × Silent Disco, Daikanyama</div></div>
+          <div class="review-stars-sm"><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span></div>
+        </div>
+        <div class="review-text">Amazing trainers, the vibe is very good and welcoming, I had a lot of fun working out and the terrace views are great! 10/10</div>
+        <div class="review-tags"><span class="review-tag">Engaging</span><span class="review-tag">Inclusive</span><span class="review-tag">Met new people</span><span class="review-tag">Great host</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div class="review-avatar" style="background:#E8EAE4;color:#444">RB</div>
+          <div><div class="review-name">Rebecca</div><div class="review-date">1 month ago · HIIT × Silent Disco, Daikanyama</div></div>
+          <div class="review-stars-sm"><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span></div>
+        </div>
+        <div class="review-text">Great vibes and great workout! Definitely going again</div>
+        <div class="review-tags"><span class="review-tag">Engaging</span><span class="review-tag">Memorable</span><span class="review-tag">Great venue</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div class="review-avatar" style="background:#FFF0E8;color:#F4692A">RC</div>
+          <div><div class="review-name">Rachel</div><div class="review-date">1 month ago · HIIT × Silent Disco, Daikanyama</div></div>
+          <div class="review-stars-sm"><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span></div>
+        </div>
+        <div class="review-text">Really beautiful space and kind hosts! Even if you're a beginner they will guide you.</div>
+        <div class="review-tags"><span class="review-tag">Great venue</span><span class="review-tag">Great host</span><span class="review-tag">Beginner-friendly</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div class="review-avatar" style="background:#FFE8DE;color:#D33918">DP</div>
+          <div><div class="review-name">Dani Perez</div><div class="review-date">3 weeks ago · HIIT × Silent Disco, Daikanyama</div></div>
+          <div class="review-stars-sm"><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span></div>
+        </div>
+        <div class="review-text">Best place to have a great workout with great people!</div>
+        <div class="review-tags"><span class="review-tag">Met new people</span><span class="review-tag">Great host</span></div>
+      </div>
+    </div>
+    <div style="margin-top:4px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bdr2)">
+      <div class="review-compact">
+        <div style="width:32px;height:32px;border-radius:50%;background:#E8EAE4;color:#444;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0">KH</div>
+        <div class="rv-compact-body"><div class="rv-compact-name">Benchekroun Khaoula</div><div class="rv-compact-date">2 weeks ago</div><div class="rv-compact-tags"><span class="review-tag">Inclusive</span><span class="review-tag">Safe</span><span class="review-tag">On time</span></div></div>
+        <div class="review-stars-sm"><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span></div>
+      </div>
+      <div class="review-compact">
+        <div style="width:32px;height:32px;border-radius:50%;background:#E8EAE4;color:#444;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0">YN</div>
+        <div class="rv-compact-body"><div class="rv-compact-name">YIN</div><div class="rv-compact-date">3 weeks ago</div><div class="rv-compact-tags"><span class="review-tag">Memorable</span><span class="review-tag">Engaging</span></div></div>
+        <div class="review-stars-sm"><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span></div>
+      </div>
+      <div class="review-compact">
+        <div style="width:32px;height:32px;border-radius:50%;background:#E8EAE4;color:#444;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0">YU</div>
+        <div class="rv-compact-body"><div class="rv-compact-name">Yui</div><div class="rv-compact-date">1 month ago</div><div class="rv-compact-tags"><span class="review-tag">Met new people</span><span class="review-tag">Great host</span></div></div>
+        <div class="review-stars-sm"><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span></div>
+      </div>
+    </div>
+    <div style="margin-top:1rem;text-align:center">
+      <a href="https://www.meetup.com/ja-JP/breakfast-pump-club-tokyo/feedback-overview/" target="_blank" style="font-size:12px;color:var(--muted);text-decoration:none;font-weight:500">View all 24 reviews on Meetup →</a>
+    </div>
+  </div>
+</div>
+
+<!-- SESSIONS -->
+<div class="pg" id="pg-sessions">
+  <div class="sec-hdr"><h2 class="sec-t">Sessions</h2><span class="sec-s">3 weekly sessions + 1 special event</span></div>
+  <div class="cls-grid">
+    <div class="cls-card cc-r">
+      <div class="cc-ghost">01</div>
+      <div class="cc-tag">Pump RUN</div>
+      <div class="cc-name">Reggaeton / Latin</div>
+      <div class="cc-row">Thu · Yoyogi Park</div>
+      <div class="cc-row">18:00 / 19:00 / 20:00 · Cap. 20</div>
+      <div class="cc-note">Synchronized wireless headphones. Staff-led pace. All levels welcome.</div>
+      <div class="cc-price">¥1,500<span class="cc-ps"> / session</span></div>
+    </div>
+    <div class="cls-card cc-r">
+      <div class="cc-ghost">02</div>
+      <div class="cc-tag">Pump RUN</div>
+      <div class="cc-name">HipHop / R&amp;B</div>
+      <div class="cc-row">Fri · Yoyogi Park</div>
+      <div class="cc-row">18:00 / 19:00 / 20:00 · Cap. 20</div>
+      <div class="cc-note">50-min run through central Tokyo. Warm-up, run, cool-down and photos.</div>
+      <div class="cc-price">¥1,500<span class="cc-ps"> / session</span></div>
+    </div>
+    <div class="cls-card cc-h">
+      <div class="cc-ghost">03</div>
+      <div class="cc-tag">BEAT HIIT</div>
+      <div class="cc-name">Beat HIIT</div>
+      <div class="cc-row">Sat · Daikanyama</div>
+      <div class="cc-row">9:00 / 11:00 · Cap. 12</div>
+      <div class="cc-note">60-min outdoor high-intensity intervals. Music-guided. All levels.</div>
+      <div class="cc-price">¥2,000<span class="cc-ps"> / session</span></div>
+    </div>
+    <div class="dj-card">
+      <div>
+        <div class="dj-lbl">Sunday · Special Event</div>
+        <div class="dj-h">DJ<br><span class="o">RUN</span></div>
+        <div class="dj-desc">90 minutes. A live DJ. The Futakotamagawa riverside at dawn. Run, groove, connect — then coffee with the crew.</div>
+        <div class="dj-price">¥3,900<sub> / session · 2 tickets on RUN PASS</sub></div>
+      </div>
+      <div class="dj-rows">
+        <div class="dj-r"><span class="dj-k">Day</span>Every Sunday</div>
+        <div class="dj-r"><span class="dj-k">Venue</span>Futakotamagawa</div>
+        <div class="dj-r"><span class="dj-k">Times</span>9:00 &amp; 11:00</div>
+        <div class="dj-r"><span class="dj-k">Capacity</span>20 per session</div>
+        <div class="dj-r"><span class="dj-k">Format</span>Warm-up → 30 min DJ run → cool-down → café</div>
+      </div>
+    </div>
+  </div>
+  <div class="coffee-strip">
+    <div style="font-size:2rem;flex-shrink:0">☕</div>
+    <div>
+      <div class="coffee-t">Breakfast Club Coffee Party</div>
+      <div class="coffee-d">Once a month — a daytime event over coffee. Music, people, and a good cup. Members free, guests welcome.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<div class="pg" id="pg-calendar">
+  <div class="sec-hdr">
+    <h2 class="sec-t" id="cal-page-title">Calendar</h2>
+    <span class="sec-s" id="cal-page-sub">Tap any session to book</span>
+  </div>
+  <div class="cal-wrap">
+    <div class="cal-nav">
+      <button class="cal-nav-btn" onclick="changeMonth(-1)">← Prev</button>
+      <div class="cal-title" id="cal-month-label">May 2025</div>
+      <button class="cal-nav-btn" onclick="changeMonth(1)">Next →</button>
+    </div>
+    <div class="cal-legend">
+      <div class="leg-item"><div class="leg-dot" style="background:#FF5000"></div>Pump RUN</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#2D4A3E"></div>Beat HIIT</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#D33918"></div>DJ RUN</div>
+    </div>
+    <div class="cal-grid" id="cal-grid">
+      <!-- JS renders here -->
+    </div>
+  </div>
+</div>
+
+<!-- PLANS -->
+<div class="pg" id="pg-plans">
+  <div class="sec-hdr"><h2 class="sec-t">Membership Plans</h2><span class="sec-s">Monthly passes · Auto-renew via Stripe</span></div>
+  <div class="plans-grid">
+    <div class="plan">
+      <div class="plan-type">Run Pass</div><div class="plan-name">RUN PASS 4</div>
+      <div class="plan-price"><span class="price-n">¥4,000</span><span class="price-u">/ month</span></div>
+      <ul class="feats">
+        <li><span>Monthly tickets</span><span>4</span></li><li><span>Per ticket</span><span>¥1,000</span></li>
+        <li><span>Pump RUN</span><span>4 sessions</span></li><li><span>DJ RUN</span><span>2 sessions</span></li>
+        <li><span>vs. drop-in</span><span style="color:var(--ora)">Save ¥500/session</span></li>
+      </ul>
+      <button class="plan-cta">Get Started</button>
+    </div>
+    <div class="plan dk">
+      <div class="plan-type">Best Value</div><div class="plan-name">RUN PASS 8</div>
+      <div class="plan-price"><span class="price-n">¥6,400</span><span class="price-u">/ month</span></div>
+      <ul class="feats">
+        <li><span>Monthly tickets</span><span>8</span></li><li><span>Per ticket</span><span>¥800</span></li>
+        <li><span>Pump RUN</span><span>8 sessions</span></li><li><span>DJ RUN</span><span>4 sessions</span></li>
+        <li><span>vs. drop-in</span><span style="color:var(--ora)">Save ¥700/session</span></li>
+      </ul>
+      <button class="plan-cta dk-cta">Get Started</button>
+    </div>
+    <div class="plan">
+      <div class="plan-type">HIIT Pass</div><div class="plan-name">HIIT PASS 4</div>
+      <div class="plan-price"><span class="price-n">¥4,800</span><span class="price-u">/ month</span></div>
+      <ul class="feats">
+        <li><span>Monthly sessions</span><span>4</span></li><li><span>Per session</span><span>¥1,200</span></li>
+        <li><span>Beat HIIT only</span><span>4 sessions</span></li><li><span>DJ RUN</span><span>Not included</span></li>
+        <li><span>vs. drop-in</span><span style="color:var(--ora)">Save ¥800/session</span></li>
+      </ul>
+      <button class="plan-cta">Get Started</button>
+    </div>
+  </div>
+  <div class="notices">
+    <div class="ntt">Terms &amp; Conditions</div>
+    <ul>
+      <li>Tickets reset at each monthly renewal. Unused tickets do not carry over.</li>
+      <li>Mid-month sign-ups are prorated by week (4-week base).</li>
+      <li>DJ RUN costs 2 tickets from your RUN PASS. HIIT PASS cannot be used for DJ RUN.</li>
+      <li>Tickets are non-transferable and non-refundable.</li>
+      <li>Cancel by the 25th of the month to stop the following month's charge.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- MORNING RAVE -->
+<div class="pg mr-pg" id="pg-morning-rave">
+  <div class="mr-hero">
+    <div>
+      <div class="mr-eyebrow">Vol. 1 · Morning Rave</div>
+      <h1 class="mr-title"><span class="outline">MORNING</span><span class="fill">RAVE</span></h1>
+      <div class="mr-cta-row">
+        <a href="#mr-anchor" class="mr-btn-p">Get Tickets</a>
+        <button class="mr-btn-gh" onclick="document.getElementById('mr-anchor').scrollIntoView({behavior:'smooth'})">See the schedule</button>
+      </div>
+    </div>
+    <div class="mr-info-card">
+      <div class="mr-info-row"><div class="mr-ikey">Date</div><div class="mr-ival">May 30th, 2025<span>Thursday</span></div></div>
+      <div class="mr-info-row"><div class="mr-ikey">Sessions start</div><div class="mr-ival">9:30 AM<span>Yoga &amp; Run</span></div></div>
+      <div class="mr-info-row"><div class="mr-ikey">Rave starts</div><div class="mr-ival">11:00 AM<span>Morning Rave</span></div></div>
+      <div class="mr-info-row"><div class="mr-ikey">Venue</div><div class="mr-ival">Riverside Club<span>3-18-3 Aobadai, Meguro</span></div></div>
+      <div class="mr-info-row"><div class="mr-ikey">Hosted by</div><div class="mr-ival">BPC Tokyo &amp; Marina</div></div>
+    </div>
+  </div>
+  <div class="mr-sched" id="mr-anchor">
+    <div class="mr-slab">Schedule &amp; Tickets</div>
+    <div class="mr-sched-grid">
+      <div class="sched-item" data-num="01">
+        <div class="sched-time">9:30</div>
+        <div class="sched-name">Yoga Session <span style="font-family:'DM Serif Display',serif;color:var(--mr-ora)">+ Morning Rave</span></div>
+        <div class="sched-desc">Start your morning with a mindful flow along the Meguro River. All levels welcome.</div>
+        <div class="sched-price-wrap">
+          <span class="phase-badge" id="yoga-badge">Limited</span>
+          <span class="price-tag" id="yoga-price">¥2,500</span>
+          <span class="price-sub">Yoga + Morning Rave</span>
+          <div class="stock-bar-wrap"><div class="stock-lbl" id="yoga-lbl">15 left</div><div class="stock-bg"><div class="stock-fill" id="yoga-bar" style="width:100%"></div></div></div>
+        </div>
+        <button id="yoga-btn" class="sched-btn">Get Ticket</button>
+        <a href="#mr-terms" class="terms-link">Terms &amp; Conditions →</a>
+      </div>
+      <div class="sched-item" data-num="02">
+        <div class="sched-time">9:30</div>
+        <div class="sched-name">Run Session <span style="font-family:'DM Serif Display',serif;color:var(--mr-ora)">+ Morning Rave</span></div>
+        <div class="sched-desc">A social run along the Meguro River. Good pace, good people.</div>
+        <div class="sched-price-wrap">
+          <span class="phase-badge" id="run-badge">Early Bird</span>
+          <span class="price-tag" id="run-price">¥1,000</span>
+          <span class="price-sub">Run + Morning Rave</span>
+          <div class="stock-bar-wrap"><div class="stock-lbl" id="run-lbl">30 left</div><div class="stock-bg"><div class="stock-fill" id="run-bar" style="width:100%"></div></div></div>
+        </div>
+        <button id="run-btn" class="sched-btn">Get Ticket</button>
+        <a href="#mr-terms" class="terms-link">Terms &amp; Conditions →</a>
+      </div>
+      <div class="sched-item" data-num="03">
+        <div class="sched-time">11:00 – 13:00</div>
+        <div class="sched-name">Morning Rave</div>
+        <div class="sched-desc">Food, art, and music at Riverside Club — Nakameguro's iconic all-day lounge with a DJ booth.</div>
+        <div class="sched-price-wrap">
+          <span class="phase-badge" id="rave-badge">Early Bird</span>
+          <span class="price-tag" id="rave-price">¥1,000</span>
+          <span class="price-sub">Morning Rave Only</span>
+          <div class="stock-bar-wrap"><div class="stock-lbl" id="rave-lbl">15 left</div><div class="stock-bg"><div class="stock-fill" id="rave-bar" style="width:100%"></div></div></div>
+        </div>
+        <button id="rave-btn" class="sched-btn">Get Ticket</button>
+        <a href="#mr-terms" class="terms-link">Terms &amp; Conditions →</a>
+      </div>
+    </div>
+  </div>
+  <div class="mr-terms" id="mr-terms">
+    <div class="mr-slab">利用規約 / Terms</div>
+    <div class="mr-terms-grid">
+      <div><p class="term-ttl">Ticket Policy</p><p class="term-en">All tickets are non-refundable. No cancellations or exchanges after purchase. Valid for the named purchaser only.</p></div>
+      <div><p class="term-ttl">Event Cancellation</p><p class="term-en">In the event of cancellation due to severe weather or circumstances beyond our control, tickets will be refunded in full.</p></div>
+      <div><p class="term-ttl">Health &amp; Liability</p><p class="term-en">Participation is at your own risk. Please consult a doctor before participating if you have any medical conditions.</p></div>
+    </div>
+  </div>
+  <div class="mr-footer">
+    <div class="mr-fl">BPC Tokyo</div>
+    <div class="mr-fi">Riverside Club · 3-18-3 Aobadai, Meguro, Tokyo<br>May 30th · 9:30 AM</div>
+    <div class="mr-fh">Hosted by<br>BPC Tokyo &amp; Marina</div>
+  </div>
+</div>
+
+<!-- SESSION DETAIL MODAL -->
+<div class="modal-overlay hidden" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-sheet" id="modal-sheet">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-handle"></div>
+    <div class="modal-session-tag" id="m-tag"></div>
+    <div class="modal-title" id="m-title"></div>
+    <div class="modal-info-grid">
+      <div class="modal-info-cell"><div class="modal-info-label">Date</div><div class="modal-info-val" id="m-date"></div></div>
+      <div class="modal-info-cell"><div class="modal-info-label">Venue</div><div class="modal-info-val" id="m-venue"></div></div>
+      <div class="modal-info-cell"><div class="modal-info-label">Duration</div><div class="modal-info-val" id="m-duration"></div></div>
+      <div class="modal-info-cell"><div class="modal-info-label">Capacity</div><div class="modal-info-val" id="m-cap"></div></div>
+    </div>
+    <p class="modal-desc" id="m-desc"></p>
+    <div style="margin-bottom:.75rem;font-size:12px;font-weight:500;color:var(--muted)" id="m-time-label">Select a time</div>
+    <div class="modal-times" id="m-times"></div>
+    <div class="modal-price-row">
+      <div class="modal-price-big" id="m-price"></div>
+      <div>
+        <div class="modal-price-sub" id="m-price-sub">per session</div>
+        <div class="modal-pass-note" id="m-pass-note"></div>
+      </div>
+    </div>
+    <button class="modal-book-btn" id="m-book-btn" onclick="bookSession()">Book this session</button>
+  </div>
+</div>
+
 <footer>
-  <div class="footer-logo">BPC Tokyo</div>
-  <div class="footer-info">
-    Riverside Club · 3-18-3 Aobadai, Meguro, Tokyo<br>
-    May 30th · 9:30 AM
-  </div>
-  <div class="footer-host">Hosted by<br>BPC Tokyo & Marina</div>
+  © 2025 <b>Breakfast Pump Club Tokyo</b>&nbsp;·&nbsp;Morning Rave
+  <br style="margin-bottom:.4rem">
+  <a href="#">@breakfastpumpclub_tokyo</a>&nbsp;·&nbsp;<a href="#">wabisabi.experiences.jp@gmail.com</a>
 </footer>
 
+<script>
+// ── NAV ──
+function go(name,el){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nav-ul a').forEach(a=>a.classList.remove('on'));
+  const pg=document.getElementById('pg-'+name);
+  if(pg)pg.classList.add('on');
+  if(el)el.classList.add('on');
+  else document.querySelectorAll('.nav-ul a').forEach(a=>{
+    if((a.getAttribute('onclick')||'').includes("'"+name+"'"))a.classList.add('on');
+  });
+  if(name==='calendar')renderCalendar();
+  window.scrollTo(0,0);
+}
+
+// ── LANG (simple toggle for now — banner/nav) ──
+let lang='en';
+function setLang(l){
+  lang=l;
+  document.getElementById('btn-en').className=l==='en'?'active':'';
+  document.getElementById('btn-jp').className=l==='ja'?'active':'';
+  document.getElementById('cal-page-title').textContent=l==='ja'?'カレンダー':'Calendar';
+  document.getElementById('cal-page-sub').textContent=l==='ja'?'タップしてセッションを予約':'Tap any session to book';
+  renderCalendar();
+}
+
+// ── CALENDAR DATA ──
+const SESSIONS=[
+  {id:'run-lat', type:'Pump RUN',  subtype:'Reggaeton / Latin', dow:4 /* Thu */, times:['18:00','19:00','20:00'], venue:'Yoyogi Park',    duration:'50 min', cap:'20', price:'¥1,500', passTip:'RUN PASS: 1 ticket', color:'#FF5000', bgPill:'rgba(255,80,0,.12)', textPill:'#FF5000',
+    desc:'A synchronized night run through central Tokyo to Reggaeton & Latin beats. Everyone hears the same music via wireless headphones. Staff set the pace — beginners very welcome.',
+    bookUrl:'#'},
+  {id:'run-hip', type:'Pump RUN',  subtype:'HipHop / R&B',     dow:5 /* Fri */, times:['18:00','19:00','20:00'], venue:'Yoyogi Park',    duration:'50 min', cap:'20', price:'¥1,500', passTip:'RUN PASS: 1 ticket', color:'#FF5000', bgPill:'rgba(255,80,0,.12)', textPill:'#FF5000',
+    desc:'Warm up, hit the streets of central Tokyo to HipHop & R&B, cool down, group photo. 50 minutes of city running like you\'ve never experienced it.',
+    bookUrl:'#'},
+  {id:'hiit',    type:'Beat HIIT', subtype:'Open Air Rooftop',  dow:6 /* Sat */, times:['9:00','11:00'],          venue:'Daikanyama',     duration:'60 min', cap:'12', price:'¥2,000', passTip:'HIIT PASS: 1 session', color:'#2D4A3E', bgPill:'rgba(45,74,62,.09)', textPill:'#2D4A3E',
+    desc:'60 minutes of high-intensity interval training on an open-air rooftop in Daikanyama. Music-guided via headphones. Intensity is self-adjustable — all fitness levels welcome.',
+    bookUrl:'#'},
+  {id:'djrun',   type:'DJ RUN',    subtype:'Riverside Special', dow:0 /* Sun */, times:['9:00','11:00'],          venue:'Futakotamagawa', duration:'90 min', cap:'20', price:'¥3,900', passTip:'RUN PASS: 2 tickets', color:'#D33918', bgPill:'rgba(211,57,24,.12)', textPill:'#D33918',
+    desc:'The signature BPC experience. 90 minutes with a live DJ on the banks of the Tama River at Futakotamagawa. Run, groove, then join the crew for coffee.',
+    bookUrl:'#'},
+];
+
+// ── CALENDAR LOGIC ──
+let calYear=2025, calMonth=4; // 0-indexed: 4 = May
+
+function changeMonth(delta){
+  calMonth+=delta;
+  if(calMonth>11){calMonth=0;calYear++;}
+  if(calMonth<0){calMonth=11;calYear--;}
+  renderCalendar();
+}
+
+function getDow(date){return date.getDay();} // 0=Sun...6=Sat
+
+function renderCalendar(){
+  const el=document.getElementById('cal-grid');
+  if(!el)return;
+  const monthNames=lang==='ja'?['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']:
+    ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('cal-month-label').textContent=monthNames[calMonth]+' '+calYear;
+
+  const today=new Date();
+  const firstDay=new Date(calYear,calMonth,1);
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  let startDow=firstDay.getDay(); // 0=Sun
+
+  const dowLabels=lang==='ja'?['日','月','火','水','木','金','土']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let html='';
+  dowLabels.forEach(d=>{html+=`<div class="cal-dow">${d}</div>`;});
+
+  // empty cells before month start
+  for(let i=0;i<startDow;i++) html+=`<div class="cal-cell empty"></div>`;
+
+  for(let d=1;d<=daysInMonth;d++){
+    const date=new Date(calYear,calMonth,d);
+    const dow=getDow(date);
+    const isToday=(d===today.getDate()&&calMonth===today.getMonth()&&calYear===today.getFullYear());
+    const isPast=date<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    const sessions=SESSIONS.filter(s=>s.dow===dow);
+    const hasSess=sessions.length>0;
+    let cls='cal-cell'+(isToday?' today':'')+(hasSess&&!isPast?' has-session':'')+(isPast?' past':'');
+    html+=`<div class="${cls}">`;
+    html+=`<div class="cal-date">${d}</div>`;
+    if(hasSess){
+      html+=`<div class="cal-sessions">`;
+      sessions.forEach(s=>{
+        const opacity=isPast?'.4':'1';
+        html+=`<div class="cal-pill" style="background:${s.bgPill};color:${s.textPill};opacity:${opacity}"
+          onclick="${isPast?'':''}" 
+          ${!isPast?`data-sess="${s.id}" data-date="${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}"
+          onclick="openModal('${s.id}','${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}',event)"`:''}
+        >${s.type}</div>`;
+      });
+      html+=`</div>`;
+    }
+    html+=`</div>`;
+  }
+
+  // trailing empty
+  const totalCells=startDow+daysInMonth;
+  const trailing=(7-totalCells%7)%7;
+  for(let i=0;i<trailing;i++) html+=`<div class="cal-cell empty"></div>`;
+
+  el.innerHTML=html;
+}
+
+// ── MODAL ──
+let selectedTime='';
+let currentSession=null;
+
+function openModal(sessId, dateStr, event){
+  event.stopPropagation();
+  const s=SESSIONS.find(x=>x.id===sessId);
+  if(!s)return;
+  currentSession=s;
+
+  // Format date
+  const d=new Date(dateStr+'T00:00:00');
+  const dayNames=lang==='ja'?['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日']:
+    ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const monthNames=lang==='ja'?['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']:
+    ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const dateLabel=lang==='ja'?
+    `${d.getFullYear()}年${monthNames[d.getMonth()]}${d.getDate()}日（${dayNames[d.getDay()]}）`:
+    `${dayNames[d.getDay()]}, ${monthNames[d.getMonth()]} ${d.getDate()}`;
+
+  document.getElementById('m-tag').textContent=s.type;
+  document.getElementById('m-title').textContent=s.subtype;
+  document.getElementById('m-date').textContent=dateLabel;
+  document.getElementById('m-venue').textContent=s.venue;
+  document.getElementById('m-duration').textContent=s.duration;
+  document.getElementById('m-cap').textContent=s.cap+' people';
+  document.getElementById('m-desc').textContent=s.desc;
+  document.getElementById('m-price').textContent=s.price;
+  document.getElementById('m-price-sub').textContent=lang==='ja'?'/ 1回':'per session';
+  document.getElementById('m-pass-note').textContent=s.passTip;
+  document.getElementById('m-time-label').textContent=lang==='ja'?'時間を選ぶ':'Select a time';
+  document.getElementById('m-book-btn').textContent=lang==='ja'?'このセッションを予約する':'Book this session';
+  if(s.id==='djrun') document.getElementById('m-book-btn').className='modal-book-btn mr-style';
+  else document.getElementById('m-book-btn').className='modal-book-btn';
+
+  // Times
+  selectedTime=s.times[0];
+  const timesEl=document.getElementById('m-times');
+  timesEl.innerHTML=s.times.map(t=>`<button class="modal-time-btn${t===selectedTime?' selected':''}" onclick="selectTime('${t}',this)">${t}</button>`).join('');
+
+  document.getElementById('modal-overlay').classList.remove('hidden');
+  document.body.style.overflow='hidden';
+}
+
+function selectTime(t,btn){
+  selectedTime=t;
+  document.querySelectorAll('.modal-time-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function closeModal(e){
+  if(e.target===document.getElementById('modal-overlay')) closeModalDirect();
+}
+function closeModalDirect(){
+  document.getElementById('modal-overlay').classList.add('hidden');
+  document.body.style.overflow='';
+}
+
+function bookSession(){
+  if(!currentSession) return;
+  const url=currentSession.bookUrl;
+  alert(`Booking: ${currentSession.type} – ${currentSession.subtype}\nTime: ${selectedTime}\n\nRedirecting to booking page...`);
+}
+
+// ── TICKET SYSTEM (Morning Rave) ──
+const STRIPE={yoga:'STRIPE_YOGA',run:{early:'STRIPE_RUN_EARLY',second:'STRIPE_RUN_2ND',final:'STRIPE_RUN_FINAL'},rave:{early:'STRIPE_RAVE_EARLY',second:'STRIPE_RAVE_2ND',final:'STRIPE_RAVE_FINAL'}};
+const PHASES=[{key:'early',label:'Early Bird',price:'¥1,000',cap:30},{key:'second',label:'2nd Release',price:'¥1,500',cap:30},{key:'final',label:'Final',price:'¥2,000',cap:30}];
+const TOTAL=90;
+const KEY='bpc-vol1-state';
+let curState={yoga:{sold:0},run:{phaseIndex:0,sold:0,totalSold:0},rave:{sold:0}};
+
+async function loadSt(){try{const r=await window.storage.get(KEY);if(r)return JSON.parse(r.value);}catch(e){}return{yoga:{sold:0},run:{phaseIndex:0,sold:0,totalSold:0},rave:{sold:0}};}
+async function saveSt(s){try{await window.storage.set(KEY,JSON.stringify(s));}catch(e){}}
+function totSold(s){return s.yoga.sold+(s.run.totalSold||0)+s.rave.sold}
+function raveRem(s){return Math.max(0,TOTAL-totSold(s))}
+
+function updY(s){
+  const rem=Math.max(0,15-s.yoga.sold),pct=(rem/15)*100;
+  document.getElementById('yoga-badge').textContent=rem<=0?'SOLD OUT':'Limited';
+  document.getElementById('yoga-badge').className='phase-badge'+(rem<=0?' sold-out':'');
+  document.getElementById('yoga-lbl').textContent=rem<=0?'Sold out':`${rem} left`;
+  document.getElementById('yoga-bar').style.width=pct+'%';
+  const b=document.getElementById('yoga-btn');
+  b.textContent=rem<=0?'SOLD OUT':'Get Ticket';
+  b.className='sched-btn'+(rem<=0?' sold-out-btn':'');
+}
+function updR(s){
+  const done=s.run.phaseIndex>=PHASES.length;
+  const ph=done?PHASES[PHASES.length-1]:PHASES[s.run.phaseIndex];
+  const rem=done?0:ph.cap-s.run.sold,pct=done?0:Math.max(0,(rem/ph.cap)*100);
+  document.getElementById('run-badge').textContent=done?'SOLD OUT':ph.label;
+  document.getElementById('run-badge').className='phase-badge'+(done?' sold-out':'');
+  document.getElementById('run-price').textContent=ph.price;
+  document.getElementById('run-lbl').textContent=done?'Sold out':`${rem} left`;
+  document.getElementById('run-bar').style.width=pct+'%';
+  const b=document.getElementById('run-btn');
+  b.textContent=done?'SOLD OUT':'Get Ticket';
+  b.className='sched-btn'+(done?' sold-out-btn':'');
+}
+function updRv(s){
+  const rem=raveRem(s),pct=(rem/TOTAL)*100;
+  const ph=PHASES[Math.min(s.run.phaseIndex,PHASES.length-1)];
+  document.getElementById('rave-badge').textContent=rem<=0?'SOLD OUT':ph.label;
+  document.getElementById('rave-badge').className='phase-badge'+(rem<=0?' sold-out':'');
+  document.getElementById('rave-price').textContent=ph.price;
+  document.getElementById('rave-lbl').textContent=rem<=0?'Sold out':`${rem} left`;
+  document.getElementById('rave-bar').style.width=pct+'%';
+  const b=document.getElementById('rave-btn');
+  b.textContent=rem<=0?'SOLD OUT':'Get Ticket';
+  b.className='sched-btn'+(rem<=0?' sold-out-btn':'');
+}
+function updAll(s){curState=s;updY(s);updR(s);updRv(s);}
+
+document.getElementById('yoga-btn').addEventListener('click',async e=>{
+  e.preventDefault();const s=await loadSt();
+  if(s.yoga.sold>=15||raveRem(s)<=0)return;
+  window.open(STRIPE.yoga,'_blank');s.yoga.sold++;await saveSt(s);updAll(s);
+});
+document.getElementById('run-btn').addEventListener('click',async e=>{
+  e.preventDefault();const s=await loadSt();
+  if(s.run.phaseIndex>=PHASES.length||raveRem(s)<=0)return;
+  const ph=PHASES[s.run.phaseIndex];
+  window.open(STRIPE.run[ph.key],'_blank');
+  s.run.sold++;s.run.totalSold=(s.run.totalSold||0)+1;
+  if(s.run.sold>=ph.cap){s.run.phaseIndex++;s.run.sold=0;}
+  await saveSt(s);updAll(s);
+});
+document.getElementById('rave-btn').addEventListener('click',async e=>{
+  e.preventDefault();const s=await loadSt();
+  if(raveRem(s)<=0)return;
+  const ph=PHASES[Math.min(s.run.phaseIndex,PHASES.length-1)];
+  window.open(STRIPE.rave[ph.key],'_blank');s.rave.sold++;await saveSt(s);updAll(s);
+});
+
+// Init
+(async()=>{const s=await loadSt();updAll(s);})();
+</script>
 </body>
 </html>
